@@ -54,6 +54,13 @@ import { FeeStructureItem } from "./FeeStructure/FeeStructureItem.js";
 import { Attendance } from "./Attendance.js";
 import { AttendancePeriod } from "./AttendancePeriod.js";
 
+// --- Complaint Module ---
+import {
+  Complaint,
+  ComplaintComment,
+  ComplaintStatusHistory,
+} from "./compalint/complaint.js";
+
 // ==========================================
 // 1. TENANT & BILLING ASSOCIATIONS
 // ==========================================
@@ -316,6 +323,46 @@ Mark.belongsTo(ExamSchedule, {
   as: "examSchedule",
 });
 
+// ==========================================
+// 9. COMPLAINT MODULE ASSOCIATIONS
+// ==========================================
+Complaint.belongsTo(User, { foreignKey: "raisedByUserId", as: "raisedBy" });
+User.hasMany(Complaint, { foreignKey: "raisedByUserId", as: "raisedComplaints" });
+
+Complaint.belongsTo(User, { foreignKey: "assignedTo", as: "assignee" });
+User.hasMany(Complaint, { foreignKey: "assignedTo", as: "assignedComplaints" });
+
+Complaint.belongsTo(Tenant, { foreignKey: "tenantId", as: "tenant" });
+Tenant.hasMany(Complaint, { foreignKey: "tenantId", as: "complaints" });
+
+Complaint.hasMany(ComplaintComment, {
+  foreignKey: "complaintId",
+  as: "comments",
+  onDelete: "CASCADE",
+});
+ComplaintComment.belongsTo(Complaint, {
+  foreignKey: "complaintId",
+  as: "complaint",
+});
+ComplaintComment.belongsTo(User, {
+  foreignKey: "userId",
+  as: "commenter",
+});
+
+Complaint.hasMany(ComplaintStatusHistory, {
+  foreignKey: "complaintId",
+  as: "statusHistory",
+  onDelete: "CASCADE",
+});
+ComplaintStatusHistory.belongsTo(Complaint, {
+  foreignKey: "complaintId",
+  as: "complaint",
+});
+ComplaintStatusHistory.belongsTo(User, {
+  foreignKey: "changedBy",
+  as: "changedByUser",
+});
+
 Tenant.addScope("active", { where: { status: "active" } });
 
 export {
@@ -354,4 +401,7 @@ export {
   FeeHead,
   FeeStructure,
   FeeStructureItem,
+  Complaint,
+  ComplaintComment,
+  ComplaintStatusHistory,
 };

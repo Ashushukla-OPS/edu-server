@@ -21,6 +21,7 @@ export const UserRole = sequelize.define(
       references: { model: "roles", key: "id" },
       onDelete: "CASCADE",
     },
+    
     academicYearId: {
       type: DataTypes.UUID,
       allowNull: true,

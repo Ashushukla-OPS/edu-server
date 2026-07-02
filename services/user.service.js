@@ -21,7 +21,7 @@ export class UserService {
     // 2. Hash password with bcrypt
     const hashedPassword = await BcryptHelper.hashPassword(payload.password);
 
-    // 🔥 TRANSACTION LOGIC: Use passed transaction or create a new one
+    //  TRANSACTION LOGIC: Use passed transaction or create a new one
     let transaction = options.transaction;
     let localTransaction = false;
 

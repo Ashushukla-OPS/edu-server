@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import app from './app.js';
 import sequelize, { connectWithRetry } from './config/db.js';
+import './models/index.js'; 
 
 const PORT = process.env.PORT || 5000;
 
@@ -29,7 +30,7 @@ const startServer = async () => {
     });
 
   } catch (error) {
-    console.error('❌ Failed to start server:', error);
+    console.error('Failed to start server:', error);
     process.exit(1);
   }
 };

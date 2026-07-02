@@ -10,9 +10,10 @@ const Subscription = sequelize.define('Subscription', {
     tenantId: {
         type: DataTypes.UUID,
         allowNull: false,
-        references: { model: 'tenants', key: 'id' }
+        references: { model:'tenants', key: 'id' }
     },
-    planId: {
+    planId: { 
+        
         type: DataTypes.UUID,
         allowNull: false,
         references: { model: 'plans', key: 'id' }
